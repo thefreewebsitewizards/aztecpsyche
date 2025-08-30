@@ -35,20 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Smooth Scrolling for Navigation Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                const offsetTop = target.offsetTop - 80; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
+
     
     // Scroll Animation Observer
     const observerOptions = {
@@ -73,26 +60,35 @@ document.addEventListener('DOMContentLoaded', function() {
     // Navbar Background on Scroll - Removed to maintain consistent gradient background
     
     // Contact Form Handling
-    const contactForm = document.querySelector('.contact-form');
+const contactFormElement = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Get form data
-            const formData = new FormData(this);
-            const name = this.querySelector('input[type="text"]').value;
-            const email = this.querySelector('input[type="email"]').value;
-            const message = this.querySelector('textarea').value;
+            const name = this.querySelector('#name').value.trim();
+            const email = this.querySelector('#email').value.trim();
+            const subject = this.querySelector('#subject').value.trim();
+            const message = this.querySelector('#message').value.trim();
             
-            // Simple validation
-            if (!name || !email || !message) {
+            // Validation
+            if (!name || !email || !subject || !message) {
                 showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showNotification('Please enter a valid email address', 'error');
                 return;
             }
             
             // Show success message (in a real app, you'd send this to a server)
             showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
             this.reset();
+            
+            // In a real application, you would send this to your server
+            console.log('Contact form submission:', { name, email, subject, message });
         });
     }
     
@@ -196,6 +192,95 @@ document.addEventListener('DOMContentLoaded', function() {
             this.style.transform = 'translateY(0) scale(1)';
         });
     });
+    
+    // Button Click Effects
+    
+    // Newsletter Signup Form
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = this.querySelector('#email-input');
+            const email = emailInput.value.trim();
+            const messageDiv = document.getElementById('form-message');
+            
+            // Simple email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                messageDiv.textContent = 'Please enter your email address.';
+                messageDiv.style.color = '#ff6b6b';
+                return;
+            }
+            
+            if (!emailRegex.test(email)) {
+                messageDiv.textContent = 'Please enter a valid email address.';
+                messageDiv.style.color = '#ff6b6b';
+                return;
+            }
+            
+            // Simulate successful signup
+            messageDiv.textContent = 'Thank you for signing up! You\'ll receive updates as new chapters are released.';
+            messageDiv.style.color = '#4ecdc4';
+            emailInput.value = '';
+            
+            // In a real application, you would send this to your server
+            console.log('Newsletter signup:', email);
+        });
+    }
+    
+    // Contact Form
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = this.querySelector('#name').value.trim();
+            const email = this.querySelector('#email').value.trim();
+            const subject = this.querySelector('#subject').value.trim();
+            const message = this.querySelector('#message').value.trim();
+            const messageDiv = document.getElementById('contact-message');
+            
+            // Validation
+            if (!name || !email || !subject || !message) {
+                messageDiv.textContent = 'Please fill in all fields.';
+                messageDiv.style.color = '#ff6b6b';
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                messageDiv.textContent = 'Please enter a valid email address.';
+                messageDiv.style.color = '#ff6b6b';
+                return;
+            }
+            
+            // Simulate successful submission
+            messageDiv.textContent = 'Thank you for your message! I\'ll get back to you soon.';
+            messageDiv.style.color = '#4ecdc4';
+            this.reset();
+            
+            // In a real application, you would send this to your server
+            console.log('Contact form submission:', { name, email, subject, message });
+        });
+    }
+    
+    // Active navigation link highlighting
+    function setActiveNavLink() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === currentPath.split('/').pop()) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    setActiveNavLink();
     
     // Button Click Effects
     document.querySelectorAll('.btn').forEach(button => {
